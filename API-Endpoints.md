@@ -5,7 +5,9 @@
 *    Response example:
 ```json
 {
-   "type": "authors",      
+   "type": "authors",
+   "page": 1,
+   "size": 5,      
    "items":[
         {
            "type":"author",
@@ -65,10 +67,10 @@
 *    Response example:
 ```json
 {
-    "count": 1,
-    "next": null,
-    "previous": null,
-    "results": [
+    "type": "posts",
+    "page": 1,
+    "size": 5, 
+    "items": [
         {
             "type": "post",
             "title": "aa",
@@ -160,8 +162,6 @@
     "type": "comments",
     "page": 1,
     "size": 5,
-    "previous": null,
-    "next": null,
     "post": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc",
     "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc/comments",
     "comments": [
