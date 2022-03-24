@@ -3,7 +3,7 @@
 *    URL: `/authors/`
 *    **GET: retrieve all profiles on the server (paginated)**
 *    Response example:
-```
+```json
 {
    "type": "authors",      
    "items":[
@@ -33,7 +33,7 @@
 *    URL: `/authors/{AUTHOR_ID}/`
 *    **GET [local, remote]: retrieve AUTHOR_ID’s profile**
 *    Response example:
-```
+```json
 {
    "type":"author",
    "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
@@ -47,7 +47,7 @@
 *   **POST [local]: update AUTHOR_ID’s profile**
 *   Request example:
     
-```
+```json
 {
    #Any field can be updated
    "host":"http://127.0.0.1:5454/",
@@ -63,7 +63,7 @@
 *    URL: `/authors/{AUTHOR_ID}/posts/`
 *    **GET [local, remote] get the recent posts from author AUTHOR_ID (paginated)**
 *    Response example:
-```
+```json
 {
     "count": 1,
     "next": null,
@@ -101,7 +101,7 @@
 
 *   **POST [local] create a new post but generate a new id**
 *   Request example:
-```
+```json
 {
     "title": "New Post",
     "description": "This is a new post",
@@ -120,7 +120,7 @@
 * URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}`
 * **GET [local, remote] get the post whose id is POST_ID**
 * Response example:
-```
+```json
 {
     "type": "post",
     "title": "New Post",
@@ -155,7 +155,7 @@
 * URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments`
 * **GET [local, remote] get the list of comments of the post whose id is POST_ID (paginated)**
 * Response example:
-```
+```json
 {
     "type": "comments",
     "page": 1,
@@ -188,7 +188,7 @@
 
 * **POST [local] if you post an object of “type”:”comment”, it will add your comment to the post whose id is POST_ID**
 * Request example:
-```
+```json
 {
     "type": "comment",
     "author": "{AUTHOR_ID}",
@@ -203,7 +203,7 @@
 * URL: : `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}`
 * **GET [local, remote] get the comment whose id is COMMENT_ID**
 * Response example:
-```
+```json
 {
     "type": "comment",
     "author": {
@@ -246,7 +246,7 @@
 
 * **POST [local, remote]: send a like object to POST_ID from AUTHOR_ID**
 * Request example:
-```
+```json
  {
      "@context": "https://www.w3.org/ns/activitystreams",
      "summary": "Lara Croft Likes your post",         
@@ -258,3 +258,5 @@
 ## Single Like
 * URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/likes/{LIKE_ID}`
 * DELETE [local] remove the like object whose id is LIKE_ID
+
+## Inbox
