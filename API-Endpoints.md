@@ -60,7 +60,7 @@
 
 ## Post
    
-*    URL `/authors/{AUTHOR_ID}/posts/`
+*    URL: `/authors/{AUTHOR_ID}/posts/`
 *    **GET [local, remote] get the recent posts from author AUTHOR_ID (paginated)**
 *    Response example:
 ```
@@ -150,6 +150,111 @@
 ```
 * POST [local] update the post whose id is POST_ID (must be authenticated)
 * DELETE [local] remove the post whose id is POST_ID
-* PUT [local] create a post where its id is POST_ID
 
 ## Comments
+* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments`
+* **GET [local, remote] get the list of comments of the post whose id is POST_ID (paginated)**
+* Response example:
+```
+{
+    "type": "comments",
+    "page": 1,
+    "size": 5,
+    "previous": null,
+    "next": null,
+    "post": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc",
+    "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc/comments",
+    "comments": [
+        {
+            "type": "comment",
+            "author": {
+                "type": "author",
+                "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+                "host": "http://127.0.0.1:8000",
+                "displayName": "user2",
+                "url": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+                "github": "",
+                "profileImage": ""
+            },
+            "comment": "New comment",
+            "contentType": "text/plain",
+            "published": "2022-03-10T00:00:00Z",
+            "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc/comments/f43322bd-4af3-4740-8358-5770ebe523c2"
+        }
+    ]
+}
+```
+
+
+* **POST [local] if you post an object of “type”:”comment”, it will add your comment to the post whose id is POST_ID**
+* Request example:
+```
+{
+    "type": "comment",
+    "author": "{AUTHOR_ID}",
+    "comment": "New comment",
+    "contentType": "text/plain",
+    "published": "2022-03-10"
+}
+```
+
+
+## Single Comment
+* URL: : `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}`
+* **GET [local, remote] get the comment whose id is COMMENT_ID**
+* Response example:
+```
+{
+    "type": "comment",
+    "author": {
+        "type": "author",
+        "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+        "host": "http://127.0.0.1:8000",
+        "displayName": "user2",
+        "url": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+        "github": "",
+        "profileImage": ""
+    },
+    "comment": "New comment",
+    "contentType": "text/plain",
+    "published": "2022-03-10T00:00:00Z",
+    "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc/comments/f43322bd-4af3-4740-8358-5770ebe523c2"
+}
+```
+## Like
+* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/likes`
+* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes`
+* **GET [local, remote] a list of likes from other authors on AUTHOR_ID’s post POST_ID and comment COMMENT_ID**
+* Response example:
+```
+ {
+     "@context": "https://www.w3.org/ns/activitystreams",
+     "summary": "Lara Croft Likes your post",         
+     "type": "Like",
+     "author":{
+         "type":"author",
+         "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+         "host":"http://127.0.0.1:5454/",
+         "displayName":"Lara Croft",
+         "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+         "github":"http://github.com/laracroft",
+         "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+     },
+     "object":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+}
+```
+
+* **POST [local, remote]: send a like object to POST_ID from AUTHOR_ID**
+* Request example:
+```
+ {
+     "@context": "https://www.w3.org/ns/activitystreams",
+     "summary": "Lara Croft Likes your post",         
+     "type": "Like",
+     "author":"{AUTHOR_ID}",
+     "object":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+}
+```
+## Single Like
+* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/likes/{LIKE_ID}`
+* DELETE [local] remove the like object whose id is LIKE_ID
