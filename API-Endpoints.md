@@ -152,3 +152,4 @@
 * DELETE [local] remove the post whose id is POST_ID
 * PUT [local] create a post where its id is POST_ID
 
+## Comments
