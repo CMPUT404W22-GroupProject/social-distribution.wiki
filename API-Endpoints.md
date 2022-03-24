@@ -226,7 +226,7 @@
 * URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes`
 * **GET [local, remote] a list of likes from other authors on AUTHOR_ID’s post POST_ID and comment COMMENT_ID**
 * Response example:
-```
+```json
  {
      "@context": "https://www.w3.org/ns/activitystreams",
      "summary": "Lara Croft Likes your post",         
