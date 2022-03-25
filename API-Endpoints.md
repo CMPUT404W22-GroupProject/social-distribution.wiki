@@ -191,7 +191,15 @@
 ```json
 {
     "type": "comment",
-    "author": "{AUTHOR_ID}",
+     "author": {
+        "type": "author",
+        "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+        "host": "http://127.0.0.1:8000",
+        "displayName": "Elon M",
+        "url": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+        "github": "http://www.github.com/elon",
+        "profileImage": ""
+    },
     "comment": "New comment",
     "contentType": "text/plain",
     "published": "2022-03-10"
