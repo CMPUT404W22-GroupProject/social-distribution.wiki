@@ -158,8 +158,38 @@
     "unlisted": false
 }
 ```
-* POST [local] update the post whose id is POST_ID (must be authenticated)
+* **POST [local] update the post whose id is POST_ID (must be authenticated)**
+*   Request example:
+```json
+{
+    "title": "New Post edited",
+    "description": "This is a new post",
+    "contentType": "text/plain",
+    "content": "This is new post",
+    "author": "{AUTHOR_ID}"
+    "categories": "new",
+    "published": "2011-03-10",
+    "visibility": "PUBLIC",
+    "unlisted": false
+}
+```
 * DELETE [local] remove the post whose id is POST_ID
+*   **PUT [local] create a post where its id is NEW_POST_ID**
+*    URL: `/authors/{AUTHOR_ID}/posts/{NEW_POST_ID}/`
+*   Request example:
+```json
+{
+    "title": "New Post",
+    "description": "This is a new post",
+    "contentType": "text/plain",
+    "content": "This is new post",
+    "author": "{AUTHOR_ID}"
+    "categories": "new",
+    "published": "2011-03-10",
+    "visibility": "PUBLIC",
+    "unlisted": false
+}
+```
 
 ## Comments
 * URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments`
