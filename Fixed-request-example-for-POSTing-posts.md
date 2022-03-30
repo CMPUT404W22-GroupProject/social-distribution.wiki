@@ -109,7 +109,15 @@
     "description": "This is a new post",
     "contentType": "text/plain",
     "content": "This is new post",
-    "author": "{AUTHOR_ID}",
+    "author": {
+        "type": "author",
+        "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+        "host": "http://127.0.0.1:8000",
+        "displayName": "Elon M",
+        "url": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8",
+        "github": "http://www.github.com/elon",
+        "profileImage": ""
+    }
     "categories": "new",
     "published": "2011-03-10",
     "visibility": "PUBLIC",
