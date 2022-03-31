@@ -3,17 +3,17 @@
 | Authors                   | /authors/ | GET |
 | Single Author             | /authors/{AUTHOR_ID}/ | GET |
 | Posts                     | /authors/{AUTHOR_ID}/posts/ | GET, POST
-| Single Post               | /authors/{AUTHOR_ID}/posts/{POST_ID}/ | GET
-| Comments                  | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/
-| Single Comment            | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/
-| Likes (Post)              | /authors/{AUTHOR_ID}/posts/{POST_ID}/likes
-| Single Like (Post)        | /authors/{AUTHOR_ID}/posts/{POST_ID}/likes/{LIKE_ID}
-| Likes (Comment)           | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes
-| Single Like (Comment)     | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes/{LIKE_ID}
-| Liked                     | /authors/{AUTHOR_ID}/liked/
-| Inbox                     | /authors/{AUTHOR_ID}/inbox/
-| Follower                  | /authors/{AUTHOR_ID}/followers/
-| Single Follower           | /authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}
+| Single Post               | /authors/{AUTHOR_ID}/posts/{POST_ID}/ | GET, POST, PUT, DELETE
+| Comments                  | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/ | GET, POST
+| Single Comment            | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/ | GET
+| Likes (Post)              | /authors/{AUTHOR_ID}/posts/{POST_ID}/likes | GET
+| Single Like (Post)        | /authors/{AUTHOR_ID}/posts/{POST_ID}/likes/{LIKE_ID} | GET, DELETE
+| Likes (Comment)           | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes | GET
+| Single Like (Comment)     | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes/{LIKE_ID} | GET, DELETE
+| Liked                     | /authors/{AUTHOR_ID}/liked/ | GET
+| Inbox                     | /authors/{AUTHOR_ID}/inbox/ | GET, POST, DELETE
+| Follower                  | /authors/{AUTHOR_ID}/followers/ | GET
+| Single Follower           | /authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID} | GET, PUT, DELETE
 
 ## Authors
    
