@@ -129,7 +129,7 @@
 
 ## Single Post
 
-* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}`
+* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/`
 * **GET [local, remote] get the post whose id is POST_ID**
 * Response example:
 ```json
@@ -194,7 +194,7 @@
 ```
 
 ## Comments
-* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments`
+* URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/`
 * **GET [local, remote] get the list of comments of the post whose id is POST_ID (paginated)**
 * Response example:
 ```json
@@ -249,7 +249,7 @@
 
 
 ## Single Comment
-* URL: : `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}`
+* URL: : `/authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/`
 * **GET [local, remote] get the comment whose id is COMMENT_ID**
 * Response example:
 ```json
@@ -317,7 +317,7 @@
 * DELETE [local] remove the like object whose id is LIKE_ID
 
 ## Inbox
-* URL: /authors/{AUTHOR_ID}/inbox
+* URL: /authors/{AUTHOR_ID}/inbox/
 * GET [local]: if authenticated get a list of posts sent to AUTHOR_ID (paginated)
 * Response example:
 ```json
@@ -396,7 +396,7 @@
 
 
 ## Liked
-* URL: `/authors/{AUTHOR_ID}/liked`
+* URL: `/authors/{AUTHOR_ID}/liked/`
 * GET [local, remote] list what public things AUTHOR_ID liked
 * Response example:
 ```json
