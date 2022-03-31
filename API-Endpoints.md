@@ -7,7 +7,8 @@
 {
    "type": "authors",
    "page": 1,
-   "size": 5,      
+   "size": 5,
+   "count": 2,      
    "items":[
         {
            "type":"author",
@@ -69,7 +70,8 @@
 {
     "type": "posts",
     "page": 1,
-    "size": 5, 
+    "size": 5,
+    "count": 1, 
     "items": [
         {
             "type": "post",
@@ -200,6 +202,7 @@
     "type": "comments",
     "page": 1,
     "size": 5,
+    "count": 1,
     "post": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc",
     "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc/comments",
     "comments": [
@@ -321,6 +324,7 @@
 {
     "type":"inbox",
     "author":"http://127.0.0.1:5454/authors/c1e3db8ccea4541a0f3d7e5c75feb3fb",
+    "count": 2,
     "items":[
         {
             "type":"post",
