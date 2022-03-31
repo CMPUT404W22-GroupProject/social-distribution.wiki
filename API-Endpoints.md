@@ -1,3 +1,20 @@
+|           Items           |                                    URI                                    |      Allowed Methods      |
+|---------------------------|---------------------------------------------------------------------------|---------------------------|
+| Authors                   | /authors/ | GET |
+| Single Author             | /authors/{AUTHOR_ID}/ | GET |
+| Posts                     | /authors/{AUTHOR_ID}/posts/ | GET, POST
+| Single Post               | /authors/{AUTHOR_ID}/posts/{POST_ID}/ | GET
+| Comments                  | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/
+| Single Comment            | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/
+| Likes (Post)              | /authors/{AUTHOR_ID}/posts/{POST_ID}/likes
+| Single Like (Post)        | /authors/{AUTHOR_ID}/posts/{POST_ID}/likes/{LIKE_ID}
+| Likes (Comment)           | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes
+| Single Like (Comment)     | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/likes/{LIKE_ID}
+| Liked                     | /authors/{AUTHOR_ID}/liked/
+| Inbox                     | /authors/{AUTHOR_ID}/inbox/
+| Follower                  | /authors/{AUTHOR_ID}/followers/
+| Single Follower           | /authors/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}
+
 ## Authors
    
 *    URL: `/authors/`
