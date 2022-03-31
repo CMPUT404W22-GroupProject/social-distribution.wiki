@@ -1,3 +1,4 @@
+Host: https://cmput-404-w22-group-10-backend.herokuapp.com
 |           Items           |                                    URI                                    |      Allowed Methods      |
 |---------------------------|---------------------------------------------------------------------------|---------------------------|
 | Authors                   | /authors/ | GET |
