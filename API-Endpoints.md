@@ -5,6 +5,7 @@ Host: https://cmput-404-w22-group-10-backend.herokuapp.com
 | Single Author             | /authors/{AUTHOR_ID}/ | GET |
 | Posts                     | /authors/{AUTHOR_ID}/posts/ | GET, POST
 | Single Post               | /authors/{AUTHOR_ID}/posts/{POST_ID}/ | GET, POST, PUT, DELETE
+| Image Post                | /authors/{AUTHOR_ID}/posts/{POST_ID}/image | GET
 | Comments                  | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/ | GET, POST
 | Single Comment            | /authors/{AUTHOR_ID}/posts/{POST_ID}/comments/{COMMENT_ID}/ | GET
 | Likes (Post)              | /authors/{AUTHOR_ID}/posts/{POST_ID}/likes | GET
