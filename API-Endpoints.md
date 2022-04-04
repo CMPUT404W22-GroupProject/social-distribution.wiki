@@ -2,7 +2,7 @@ Host: https://cmput-404-w22-group-10-backend.herokuapp.com
 |           Items           |                                    URI                                    |      Allowed Methods      |
 |---------------------------|---------------------------------------------------------------------------|---------------------------|
 | Authors                   | /authors/ | GET |
-| Single Author             | /authors/{AUTHOR_ID}/ | GET |
+| Single Author             | /authors/{AUTHOR_ID}/ | GET, POST |
 | Posts                     | /authors/{AUTHOR_ID}/posts/ | GET, POST
 | Single Post               | /authors/{AUTHOR_ID}/posts/{POST_ID}/ | GET, POST, PUT, DELETE
 | Image Post                | /authors/{AUTHOR_ID}/posts/{POST_ID}/image | GET
@@ -312,25 +312,6 @@ Host: https://cmput-404-w22-group-10-backend.herokuapp.com
 }
 ```
 
-* **POST [local, remote]: send a like object to POST_ID from AUTHOR_ID**
-* Request example:
-```json
- {
-     "@context": "https://www.w3.org/ns/activitystreams",
-     "summary": "Lara Croft Likes your post",         
-     "type": "Like",
-     "author":{
-         "type":"author",
-         "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
-         "host":"http://127.0.0.1:5454/",
-         "displayName":"Lara Croft",
-         "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
-         "github":"http://github.com/laracroft",
-         "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
-     },
-     "object":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
-}
-```
 ## Single Like
 * URL: `/authors/{AUTHOR_ID}/posts/{POST_ID}/likes/{LIKE_ID}`
 * DELETE [local] remove the like object whose id is LIKE_ID
@@ -409,6 +390,25 @@ Host: https://cmput-404-w22-group-10-backend.herokuapp.com
     "type": "post",
     "id": "http://127.0.0.1:8000/authors/1caf7350-e55c-4ab1-a9f7-637498f379b8/posts/5b34dbd3-15fc-4c9b-bced-a652904694fc/"
 } 
+```
+
+* Request structure for likes:
+```json
+ {
+     "context": "https://www.w3.org/ns/activitystreams",
+     "summary": "Lara Croft Likes your post",         
+     "type": "Like",
+     "author":{
+         "type":"author",
+         "id":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+         "host":"http://127.0.0.1:5454/",
+         "displayName":"Lara Croft",
+         "url":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
+         "github":"http://github.com/laracroft",
+         "profileImage": "https://i.imgur.com/k7XVwpB.jpeg"
+     },
+     "object":"http://127.0.0.1:5454/authors/9de17f29c12e8f97bcbbd34cc908f1baba40658e/posts/764efa883dda1e11db47671c4a3bbd9e"
+}
 ```
 
 * DELETE [local]: clear the inbox
